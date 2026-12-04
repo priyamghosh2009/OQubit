@@ -5,3 +5,8 @@ CFLAGS = -I include
 example/qubit:
 	$(CC) $(CFLAGS) $(SRC) examples/C/01_qubit.c -o 1.o $(LDLIBS)
 	./1.o
+example/statevector:
+	$(CC) $(CFLAGS) $(SRC) examples/C/02_statevector.c -o 2.o $(LDLIBS)
+	./2.o
+clean:
+	rm -f *.o
