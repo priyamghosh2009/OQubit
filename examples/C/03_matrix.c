@@ -79,6 +79,11 @@ int main(void){
     matrix_print(m10);
     matrix_free(m10);
 
+    //Perform a knocker Product of 2x2 matrix
+    Matrix *m11=matrix_kronecker_product(m8,m9);
+    printf("\n\n\n");
+    matrix_print(m11);
+
     matrix_free(m);
     matrix_free(m1);
     matrix_free(m3);
@@ -86,6 +91,7 @@ int main(void){
     matrix_free(m6);
     matrix_free(m8);
     matrix_free(m9);
-
+    matrix_free(m11);
+    
     return 0;
 }
