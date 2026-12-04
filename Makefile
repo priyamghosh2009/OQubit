@@ -8,5 +8,8 @@ example/qubit:
 example/statevector:
 	$(CC) $(CFLAGS) $(SRC) examples/C/02_statevector.c -o 2.o $(LDLIBS)
 	./2.o
+example/matrix:
+	$(CC) $(CFLAGS) $(SRC) examples/C/03_matrix.c -o 3.o $(LDLIBS)
+	./3.o
 clean:
 	rm -f *.o
