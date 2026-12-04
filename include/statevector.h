@@ -1,0 +1,19 @@
+#ifndef OQUBIT_STATEVECTOR_H
+#define OQUBIT_STATEVECTOR_H
+#include<stddef.h>
+#include<qubit.h>
+#include<matrix.h>
+typedef struct{
+    size_t num_qubits;
+    size_t dimension;
+    Matrix *state;
+}StateVector;
+StateVector *statevector_create_n(size_t n, ...);
+void statevector_free(StateVector *sv);
+void statevector_print(StateVector *sv);
+#define statevector_create(...) \
+    statevector_create_n( \
+        sizeof((Qubit *[]){__VA_ARGS__}) / sizeof(Qubit *), \
+        __VA_ARGS__ \
+    )
+#endif
