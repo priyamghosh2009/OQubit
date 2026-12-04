@@ -1,6 +1,7 @@
 #include<statevector.h>
 #include<stdlib.h>
 #include<stdarg.h>
+#include<qubit.h>
 StateVector *statevector_create_n(size_t n, ...){
     if (n == 0 || n >= sizeof(size_t) * 8) return NULL;
     StateVector *sv = malloc(sizeof(StateVector));
@@ -23,6 +24,10 @@ StateVector *statevector_create_n(size_t n, ...){
             statevector_free(sv);
             return NULL;
         }
+        if(!qubit_is_normalized(q)){
+            fprintf(stderr,"\n ERROR PLEASE NORMALIZE THE QUBIT FOR PERFORMING OPERATIONS \n");
+             return NULL;
+            }
         Matrix *qm = qubit_to_matrix(q);
         if (!qm) {
             va_end(args);
