@@ -1,5 +1,5 @@
-#ifndef QUBIT_H
-#define QUBIT_H
+#ifndef OQUBIT_QUBIT_H
+#define OQUBIT_QUBIT_H
 #include<complex.h>
 #include<stdio.h>
 #include<stdlib.h>
