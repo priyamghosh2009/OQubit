@@ -11,5 +11,8 @@ example/statevector:
 example/matrix:
 	$(CC) $(CFLAGS) $(SRC) examples/C/03_matrix.c -o 3.o $(LDLIBS)
 	./3.o
+example/gates:
+	$(CC) $(CFLAGS) $(SRC) examples/C/04_gates.c -o 4.o $(LDLIBS)
+	./4.o
 clean:
 	rm -f *.o
