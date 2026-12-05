@@ -14,5 +14,8 @@ example/matrix:
 example/gates:
 	$(CC) $(CFLAGS) $(SRC) examples/C/04_gates.c -o 4.o $(LDLIBS)
 	./4.o
+example/probability:
+	$(CC) $(CFLAGS) $(SRC) examples/C/05_probability.c -o 5.o $(LDLIBS)
+	./5.o
 clean:
 	rm -f *.o
