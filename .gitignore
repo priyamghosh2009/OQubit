@@ -12,3 +12,4 @@ NOT_TO_BE_GIT
 *.so
 *.pyd
 *.dll
+.pytest_cache/
