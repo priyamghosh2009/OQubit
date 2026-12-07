@@ -2,6 +2,7 @@
 #define OQUBIT_MATRIX_H
 #include<stdlib.h>
 #include<complex.h>
+#include<stdbool.h>
 typedef struct{
 size_t rows;
 size_t cols;
