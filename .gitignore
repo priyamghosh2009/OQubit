@@ -9,3 +9,4 @@ __pycache__/
 .vscode/
 *.o
 NOT_TO_BE_GIT
+*.so
