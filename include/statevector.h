@@ -9,6 +9,7 @@ typedef struct{
     Matrix *state;
 }StateVector;
 StateVector *statevector_create_n(size_t n, ...);
+StateVector *statevector_create_array(size_t n,Qubit **qubits);
 void statevector_free(StateVector *sv);
 void statevector_print(StateVector *sv);
 #define statevector_create(...) \
