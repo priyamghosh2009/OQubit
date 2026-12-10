@@ -17,5 +17,15 @@ example/gates:
 example/probability:
 	$(CC) $(CFLAGS) $(SRC) examples/C/05_probability.c -o 5.o $(LDLIBS)
 	./5.o
+python:
+	python -m pip install -e .
+
+build:
+	python -m build
 clean:
 	rm -f *.o
+	rm -f *.so
+	rm -f *.pyd
+	rm -rf build dist *.egg-info
+	find . -type d -name "__pycache__" -exec rm -rf {} +
+	find . -type f \( -name "*.so" -o -name "*.pyd" \) -delete
