@@ -3,6 +3,21 @@
 All notable changes to OQubit are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and OQubit follows [Semantic Versioning](https://semver.org/).
+## [0.2.0] - 2026-12-10
+
+### Added
+- Introduced the native C API for OQubit.
+- Added Python wrapper functions implemented using the Python C API.
+- Added `oqubit.h` as the main public C library header.
+
+### Changed
+- Refocused the library architecture around its native C API.
+- Platform support is now limited to Windows and Linux.
+
+### Removed
+- Temporarily removed quantum algorithm support.
+- Temporarily removed quantum circuit support.
+- Temporarily removed measurement support.
 
 ## [0.1.1] - 2026-09-18
 
@@ -62,4 +77,6 @@ Initial release of OQubit.
   * `algorithms`
 * Added dedicated `tests`, `benchmarks`, and `examples` directories.
 
+[0.2.0]: https://github.com/priyamghosh2009/OQubit/releases/tag/v0.2.0
+[0.1.1]: https://github.com/priyamghosh2009/OQubit/releases/tag/v0.1.1
 [0.1.0]: https://github.com/priyamghosh2009/OQubit/releases/tag/v0.1.0

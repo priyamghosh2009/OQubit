@@ -1,3 +1,65 @@
-[tool.pytest.ini_options]
-testpaths = ["tests", "benchmarks"]
-python_files = ["test_*.py", "*_test.py","benchmark_*.py"]
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oqubit"
+version = "0.2.0"
+description = "Quantum computing library written in C"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    { name = "Priyam Ghosh", email = "priyamghosh2009@outlook.com" }
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+
+keywords = [
+    "OQubit",
+    "oqubit library",
+    "quantum computing",
+    "quantum simulator",
+    "quantum simulation",
+    "quantum algorithms",
+    "quantum circuits",
+    "quantum gates",
+    "qubits",
+    "statevector",
+    "Python quantum library",
+    "C Quantum library",
+    "quantum information",
+]
+
+[tool.setuptools]
+ext-modules = [
+    {
+        name = "oqubit",
+        sources = [
+            "bindings/Python/module.c",
+            "src/matrix.c",
+            "src/qubit.c",
+            "src/statevector.c",
+            "src/gates.c",
+            "src/measure.c",
+            "src/probabilities.c"
+        ],
+        include-dirs = ["include"]
+    }
+]

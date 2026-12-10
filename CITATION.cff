@@ -4,31 +4,32 @@ message: "If you use OQubit in your research, software, education, or other work
 type: software
 
 authors:
-
- - family-names: "Ghosh"
-   given-names: "Priyam"
-   orcid: "https://orcid.org/0009-0006-8619-349X"
+  - family-names: "Ghosh"
+    given-names: "Priyam"
+    orcid: "https://orcid.org/0009-0006-8619-349X"
 
 repository-code: "https://github.com/priyamghosh2009/OQubit"
 url: "https://pypi.org/project/oqubit"
 
 abstract: >
- OQubit is an open-source quantum computing simulator written in Python.
- It provides a modular framework for representing qubits, state vectors,
- quantum gates, circuits, measurements, and quantum algorithms.
- 
-keywords:
+  OQubit is an open-source quantum computing library implemented in C,
+  with native Python bindings using the CPython C API. It provides a
+  modular framework for quantum computing and simulation through its
+  native C API and Python interface.
 
- - quantum computing
- - quantum simulation
- - quantum algorithms
- - quantum circuits
- - quantum gates
- - Python
- - quantum information
+keywords:
+  - OQubit
+  - quantum computing
+  - quantum simulation
+  - quantum simulator
+  - qubits
+  - quantum gates
+  - state vectors
+  - quantum information
+  - C programming
+  - Python bindings
+  - CPython C API
 
 license: "MIT"
 
-version: "0.1.1"
-
-date-released: "2026-09-18"
+version: "0.2.0"
