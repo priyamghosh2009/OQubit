@@ -319,7 +319,7 @@ static PyObject *py_statevector_create(PyObject *self,PyObject *args){
     if (!qubits) return PyErr_NoMemory();
     for (Py_ssize_t i = 0; i < n; i++) {
         PyObject *obj = PyTuple_GetItem(args, i);
-        if (!PyObject_TypeCheck(obj, &PyNativeQubitType)) {
+        if (!PyObject_TypeCheck(obj, &PyQubitType)) {
             free(qubits);
             PyErr_SetString(PyExc_TypeError,"All arguments must be OQubit Qubit objects.");
             return NULL;
