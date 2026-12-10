@@ -324,7 +324,7 @@ static PyObject *py_statevector_create(PyObject *self,PyObject *args){
             PyErr_SetString(PyExc_TypeError,"All arguments must be OQubit Qubit objects.");
             return NULL;
         }
-        PyNativeQubit *q = (PyNativeQubit *)obj;
+        PyQubit *q = (PyQubit *)obj;
         qubits[i] = &q->q;
     }
     StateVector *sv = statevector_create_array((size_t)n,qubits);

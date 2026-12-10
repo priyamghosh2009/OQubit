@@ -9,7 +9,7 @@ size_t cols;
 double complex *d;
 } Matrix;
 Matrix *matrix_create(size_t rows,size_t cols);
-bool matrix_set(Matrix *m,int rows,int cols,complex value);
+bool matrix_set(Matrix *m,size_t rows,size_t cols,double complex value);
 double complex matrix_get(Matrix *m,size_t rows,size_t cols);
 Matrix *matrix_add(Matrix *a,Matrix *b);
 Matrix *matrix_multiply(Matrix *a,Matrix *b);

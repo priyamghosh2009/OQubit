@@ -1,45 +1,56 @@
 #include<matrix.h>
 #include<stdio.h>
 #include<stdint.h>
-void matrix_free(Matrix *m){
+void matrix_free(Matrix *m) {
+    if (!m)
+        return;
     free(m->d);
     free(m);
 }
-Matrix *matrix_create(size_t rows,size_t cols){
-    Matrix *m=malloc(sizeof(Matrix));
-    m->rows=rows;
-    m->cols=cols;
-    m->d=malloc(rows*cols*sizeof(double complex));
+Matrix *matrix_create(size_t rows, size_t cols) {
+    if (rows == 0 || cols == 0) return NULL;
+    if (rows > SIZE_MAX / cols) return NULL;
+    size_t count = rows * cols;
+    if (count > SIZE_MAX / sizeof(double complex)) return NULL;
+    Matrix *m = malloc(sizeof(Matrix));
+    if (!m) return NULL;
+    m->d = calloc(count, sizeof(double complex));
+    if (!m->d) {
+        free(m);
+        return NULL;
+    }
+    m->rows = rows;
+    m->cols = cols;
     return m;
 }
-bool matrix_set(Matrix *m,int rows,int cols,complex value){
+bool matrix_set(Matrix *m, size_t rows, size_t cols, double complex value) {
+    if (!m || !m->d || rows >= m->rows || cols >= m->cols) {
+        fprintf(stderr, "ERROR: Matrix index out of bounds\n");
+        return false;
+    }
     m->d[rows * m->cols + cols] = value;
     return true;
 }
-double complex matrix_get(Matrix *m,size_t rows,size_t cols){
-    if (cols>m->cols || rows >m->rows){
-        fprintf(stderr,"ERROR OUT OF BOUNDS");
-        return 0 + 0*I;
+double complex matrix_get(Matrix *m, size_t rows, size_t cols) {
+    if (!m || !m->d || rows >= m->rows || cols >= m->cols) {
+        fprintf(stderr, "ERROR: Matrix index out of bounds\n");
+        return 0.0 + 0.0 * I;
     }
-    return (m->d[rows * m->cols + cols ]);
+    return m->d[rows * m->cols + cols];
 }
-Matrix *matrix_add(Matrix *a,Matrix *b){
-    if (a == NULL || b == NULL) {
-        fprintf(stderr, "Invalid Matrix\n");
-        return NULL;
-    }
-Matrix *bcc=matrix_create(a->rows,a->cols);
-    if(a->rows!=b->rows || a->cols!=b->cols){
-fprintf(stderr, "Non-Matching Matrix\n");
-   return NULL;
-}
-for (size_t i=0; i< a->rows; i++){
-        for (size_t j=0;j< a->cols; j++){
-            bcc->d[i * bcc->cols + j]=a->d[i*a->cols +j] + b->d[i*b->cols + j];
+Matrix *matrix_add(Matrix *a, Matrix *b) {
+    if (!a || !b) return NULL;
+    if (a->rows != b->rows || a->cols != b->cols) return NULL;
+    Matrix *result = matrix_create(a->rows, a->cols);
+    if (!result) return NULL;
+    for (size_t i = 0; i < a->rows; i++) {
+        for (size_t j = 0; j < a->cols; j++) {
+            result->d[i * result->cols + j] =
+                a->d[i * a->cols + j] +
+                b->d[i * b->cols + j];
         }
     }
-return bcc;
-matrix_free(bcc);
+    return result;
 }
 Matrix *matrix_multiply(Matrix *a,Matrix *b){
     if (a == NULL || b == NULL) {
@@ -78,7 +89,6 @@ fprintf(stderr, "Non-Matching Matrix\n");
         }
     }
     return bcc;
-    matrix_free(bcc);
 }
 Matrix *matrix_scalar_multiply_int(Matrix *a,int b){
     Matrix *bcc=matrix_create(a->rows,a->cols);
@@ -88,7 +98,6 @@ Matrix *matrix_scalar_multiply_int(Matrix *a,int b){
         }
     }
     return bcc;
-    matrix_free(bcc);
 }
 Matrix *matrix_kronecker_product(Matrix *a, Matrix *b){
     if(!a||!b) return NULL;
@@ -107,7 +116,6 @@ Matrix *matrix_kronecker_product(Matrix *a, Matrix *b){
         }
     }
     return result;
-    matrix_free(result);
 }
 void matrix_print(Matrix *m){
   if (m == NULL) {

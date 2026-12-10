@@ -77,7 +77,6 @@ if(!m) return NULL;
 matrix_set(m,0,0,q->alpha);
 matrix_set(m,1,0,q->beta);
 return m;
-matrix_free(m);
 }
 Qubit *matrix_to_qubit(Matrix *m){
 if(!m) return NULL;
@@ -86,5 +85,4 @@ if(!q) return NULL;
 q->alpha=matrix_get(m,0,0);
 q->beta=matrix_get(m,1,0);
 return q;
-free(q);
 }
