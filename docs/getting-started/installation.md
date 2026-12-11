@@ -32,7 +32,7 @@ pip install oqubit
 To install a specific version:
 
 ```bash
-pip install oqubit==0.1.0
+pip install oqubit==0.2.0
 ```
 
 ## Verify the Installation
@@ -41,8 +41,7 @@ After installation, open Python and import OQubit:
 
 ```python
 import oqubit
-
-print(oqubit)
+print(oqubit.version())
 ```
 
 You can also check the installed package version:
@@ -65,7 +64,8 @@ cd OQubit
 Then install OQubit in editable mode:
 
 ```bash
-pip install -e .
+make python
+make build
 ```
 
 Editable installation is useful for development because changes made to the source code are available without reinstalling the package.

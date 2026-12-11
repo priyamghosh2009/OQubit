@@ -3,7 +3,7 @@
 All notable changes to OQubit are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and OQubit follows [Semantic Versioning](https://semver.org/).
-## [0.2.0] - 2026-12-10
+## [0.2.0] - 2026-12-11
 
 ### Added
 - Introduced the native C API for OQubit.

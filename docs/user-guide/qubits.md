@@ -19,7 +19,7 @@ $$
 ## Importing `Qubit`
 
 ```python
-from oqubit.core.qubit import Qubit
+import oqubit
 ```
 
 ## Creating a Qubit
@@ -27,10 +27,7 @@ from oqubit.core.qubit import Qubit
 A qubit can be created by providing its two amplitudes:
 
 ```python
-q = Qubit(
-    alpha=1,
-    beta=0
-)
+q=oqubit.create(1,0)
 ```
 
 This represents:
@@ -42,23 +39,20 @@ $$
 You can also provide complex amplitudes:
 
 ```python
-q = Qubit(
-    alpha=0.6,
-    beta=0.8
-)
+q = oqubit.create(90+100j,920+10j)
 ```
 
-By default, OQubit normalizes the supplied amplitudes.
+By default, OQubit  **does not** normalizes the supplied amplitudes.
 
 ## Normalization
 
-The constructor accepts the `normalize` parameter.
+The method normalize() is used to normalize the qubit.
 
 ```python
-q = Qubit(
-    alpha=1,
-    beta=1
-)
+q =oqubit.create(1,1)
+q.normalize()
+print(q.alpha)
+print(q.beta)
 ```
 
 With normalization enabled, the state becomes:
@@ -69,19 +63,7 @@ $$
 \frac{1}{\sqrt{2}}|1\rangle
 $$
 
-To keep the supplied amplitudes unchanged:
-
-```python
-q = Qubit(
-    alpha=1,
-    beta=1,
-    normalize=False
-)
-```
-
-Use `normalize=False` when you intentionally need to work with an unnormalized state.
-
-A zero-amplitude state cannot be normalized and raises `ValueError` when normalization is requested.
+To keep the supplied amplitudes unchanged don't use the method normalize()
 
 ## Standard States
 
@@ -90,7 +72,7 @@ OQubit provides class methods for commonly used single-qubit states.
 ### Zero State
 
 ```python
-q = Qubit.zero()
+q = oqubit.create(oqubit.qubit.zero())
 ```
 
 Represents:
@@ -102,7 +84,7 @@ $$
 ### One State
 
 ```python
-q = Qubit.one()
+q = oqubit.create(oqubit.qubit.one())
 ```
 
 Represents:
@@ -114,7 +96,7 @@ $$
 ### Plus State
 
 ```python
-q = Qubit.plus()
+q = oqubit.create(oqubit.qubit.plus())
 ```
 
 Represents:
@@ -127,7 +109,7 @@ $$
 ### Minus State
 
 ```python
-q = Qubit.minus()
+q = oqubit.create(oqubit.qubit.minus())
 ```
 
 Represents:
@@ -140,40 +122,39 @@ $$
 ### Positive Imaginary State
 
 ```python
-q = Qubit.i()
+q = oqubit.create(oqubit.qubit.plus_i())
 ```
 
 ### Negative Imaginary State
 
 ```python
-q = Qubit.minus_i()
+q = oqubit.create(oqubit.qubit.minus_i())
 ```
 
 These methods provide convenient access to commonly used states without manually specifying their amplitudes.
 
 ## Measurement Probabilities
 
-The `Qubit` class provides two probability properties:
+OQubit class provides two probability properties for an Qubit:
 
 ```python
-q.prob_0
-q.prob_1
+print(oqubit.probability.prob_q0(q))
+print(oqubit.probability.prob_q1(q))
 ```
 
 For example:
 
 ```python
-q = Qubit.plus()
-
-print(q.prob_0)
-print(q.prob_1)
+q=oqubit.create(oqubit.qubit.plus_i())
+print(oqubit.probability.prob_q0(q))
+print(oqubit.probability.prob_q1(q))
 ```
 
 For the `|+⟩` state, both values are:
 
 ```text
-0.5
-0.5
+0.4999999999999999
+0.4999999999999999
 ```
 
 The probabilities correspond to measuring the qubit in the computational basis:
@@ -186,51 +167,6 @@ $$
 P(1) = |\beta|^2
 $$
 
-## Complex Amplitudes
-
-Qubit amplitudes can be complex numbers:
-
-```python
-q = Qubit(
-    alpha=1 + 0j,
-    beta=0 + 1j
-)
-```
-
-Complex amplitudes are essential for representing quantum phase.
-
-## Inspecting a Qubit
-
-A `Qubit` can be printed directly:
-
-```python
-q = Qubit.plus()
-
-print(q)
-```
-
-The object provides a representation of its quantum state that can be used while experimenting with OQubit.
-
-## Example
-
-A simple example using several standard states:
-
-```python
-from oqubit.core.qubit import Qubit
-
-states = [
-    Qubit.zero(),
-    Qubit.one(),
-    Qubit.plus(),
-    Qubit.minus(),
-    Qubit.i(),
-    Qubit.minus_i(),
-]
-
-for state in states:
-    print(state)
-```
-
 ## Qubits and StateVectors
 
 A `Qubit` represents one quantum bit, while a `StateVector` represents the combined state of multiple qubits.
@@ -238,15 +174,11 @@ A `Qubit` represents one quantum bit, while a `StateVector` represents the combi
 For example:
 
 ```python
-from oqubit.core.qubit import Qubit
-from oqubit.core.statevector import StateVector
-
-state = StateVector([
-    Qubit.zero(),
-    Qubit.one(),
-])
-
-print(state)
+import oqubit
+q=oqubit.create(oqubit.qubit.zero())
+q1=oqubit.create(oqubit.qubit.one())
+sv=oqubit.statevector.create(q,q1)
+sv.print()
 ```
 
 This produces the two-qubit state:
@@ -259,13 +191,20 @@ See [StateVectors](statevectors.md) for more information.
 
 ## Summary
 
-The `Qubit` class provides:
+### The Qubit type provides:
 
-* Direct construction from `alpha` and `beta` amplitudes
-* Automatic normalization
-* Optional `normalize=False`
-* Computational-basis probabilities
-* Standard states such as `zero()`, `one()`, `plus()`, and `minus()`
-* Complex amplitude support
+ * Native C-backed representation of individual qubit states.
 
-The `Qubit` class forms the foundation for OQubit's statevector and circuit functionality.
+ * Support for complex-valued probability amplitudes (alpha and beta).
+
+ * Standard qubit states such as zero(), one(), plus(), and minus().
+
+ * Access to individual probability amplitudes.
+
+ * Qubit state normalization.
+
+ * Computational-basis probability calculations through OQubit's probability module.
+
+ * Integration with OQubit's statevector interface.
+
+> The Qubit type serves as the fundamental building block of OQubit's Python interface, enabling users to represent individual qubits and construct multi-qubit statevectors.

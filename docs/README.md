@@ -20,18 +20,13 @@ Learn how to use the main components of OQubit.
 * [Qubits](user-guide/qubits.md) — Create and work with individual qubits.
 * [StateVectors](user-guide/statevectors.md) — Represent and manipulate multi-qubit states.
 * [Gates](user-guide/gates.md) — Work with quantum gates and operators.
-* [Circuits](user-guide/circuits.md) — Build quantum circuits.
-* [Measurement](user-guide/measurement.md) — Measure states and sample outcomes.
-* [Algorithms](user-guide/algorithms.md) — Use quantum algorithms provided by OQubit.
+OQubit.
 
 ### Development
 
 Documentation for contributors and developers.
 
 * [Architecture](development/architecture.md) — Understand the structure of OQubit.
-* [Testing](development/testing.md) — Run and write tests.
-* [Benchmarking](development/benchmarking.md) — Measure OQubit's performance.
-
 ## Examples
 
 Practical examples and Jupyter notebooks are available in the repository's [`examples/`](../examples/) directory.
