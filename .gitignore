@@ -13,3 +13,5 @@ NOT_TO_BE_GIT
 *.pyd
 *.dll
 .pytest_cache/
+*.whl
+.env
