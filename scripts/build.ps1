@@ -1,8 +1,19 @@
+Set-Location (Split-Path -Parent $PSScriptRoot)
 $ErrorActionPreference = "Stop"
-$ProjectRoot = Split-Path $PSScriptRoot -Parent
-Set-Location $ProjectRoot
-Write-Host "Building wheel file for OQubit Library..."
-python setup.py sdist bdist_wheel
-Write-Host "Build completed."
-Write-Host "Now run the installation.ps1 file to install OQubit Library to your Python environment."
-Read-Host " "
+Write-Host "================================"
+Write-Host "       Building OQubit"
+Write-Host "================================"
+make clean
+if ($LASTEXITCODE -ne 0) {
+    throw "Cleaning failed."
+}
+make build
+if ($LASTEXITCODE -ne 0) {
+    throw "Build failed."
+}
+make python
+if ($LASTEXITCODE -ne 0) {
+    throw "Installation failed."
+}
+Write-Host ""
+Write-Host "OQubit successfully built and installed!"
