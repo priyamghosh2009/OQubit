@@ -4,7 +4,11 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>
+#include<stdbool.h>
 #include<matrix.h>
+#ifdef __cplusplus
+extern "C"{
+#endif
 typedef struct {
     double complex alpha;
     double complex beta;
@@ -24,4 +28,7 @@ bool qubit_normalize(Qubit *q);
 bool qubit_is_normalized(const Qubit *q);
 Matrix *qubit_to_matrix(Qubit *qubit);
 Qubit *matrix_to_qubit(Matrix *matrix);
+#ifdef __cplusplus
+}
+#endif
 #endif 

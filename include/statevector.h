@@ -3,6 +3,9 @@
 #include<stddef.h>
 #include<qubit.h>
 #include<matrix.h>
+#ifdef __cplusplus
+extern "C"{
+#endif
 typedef struct{
     size_t num_qubits;
     size_t dimension;
@@ -17,4 +20,7 @@ void statevector_print(StateVector *sv);
         sizeof((Qubit *[]){__VA_ARGS__}) / sizeof(Qubit *), \
         __VA_ARGS__ \
     )
+#ifdef __cplusplus
+}
+#endif
 #endif

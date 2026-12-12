@@ -3,6 +3,9 @@
 #include<stdlib.h>
 #include<complex.h>
 #include<stdbool.h>
+#ifdef __cplusplus
+extern "C"{
+#endif
 typedef struct{
 size_t rows;
 size_t cols;
@@ -18,4 +21,7 @@ Matrix *matrix_kronecker_product(Matrix *a, Matrix *b);
 Matrix *matrix_scalar_multiply(Matrix *a, Matrix *b);
 void matrix_print(Matrix *m);
 void matrix_free(Matrix *m);
+#ifdef __cplusplus
+}
+#endif
 #endif
