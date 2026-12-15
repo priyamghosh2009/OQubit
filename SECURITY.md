@@ -14,6 +14,7 @@ Security fixes are generally applied to the latest maintained release and the ac
 
 | Version            | Supported    |
 | ------------------ | ------------ |
+| 0.3.0     | :white_check_mark: |
 | 0.2.0     | :white_check_mark: |
 | 0.1.1     | :x: |
 | 0.1.0     | :x: |

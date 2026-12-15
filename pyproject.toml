@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oqubit"
-version = "0.2.0"
+version = "0.3.0"
 description = "Quantum computing library written in C"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -46,11 +46,8 @@ keywords = [
     "C Quantum library",
     "quantum information",
 ]
-
-[tool.setuptools]
-ext-modules = [
-    {
-        name = "oqubit",
+[[tool.setuptools.ext-modules]]
+        name = "oqubit"
         sources = [
             "bindings/Python/module.c",
             "src/matrix.c",
@@ -58,8 +55,8 @@ ext-modules = [
             "src/statevector.c",
             "src/gates.c",
             "src/measure.c",
-            "src/probabilities.c"
-        ],
+            "src/probabilities.c",
+            "src/algorithm.c",
+        ]
         include-dirs = ["include"]
-    }
-]
+    
