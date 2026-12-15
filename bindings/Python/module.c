@@ -1,9 +1,10 @@
 #define PY_SSIZE_T_CLEAN
 #include<Python.h>
 #include<complex.h>
-#include <stdlib.h>
-#include <limits.h>
+#include<stdlib.h>
+#include<limits.h>
 #include<oqubit.h>
+#include<stdint.h>
 typedef struct {
     PyObject_HEAD
     Qubit q;
@@ -272,6 +273,28 @@ static PyObject *py_plus_i(PyObject *self, PyObject *args) {
 static PyObject *py_minus_i(PyObject *self, PyObject *args) {
     return native_qubit_from_c(minus_i());
 }
+static PyObject *py_measure_qubit(PyObject *self, PyObject *args){
+    PyObject *obj;
+    if (!PyArg_ParseTuple(args, "O", &obj))
+        return NULL;
+    Qubit *q = NULL;
+    if (PyObject_TypeCheck(obj, &PyQubitType)) {
+        q = &((PyQubit *)obj)->q;
+    }
+    else if (PyObject_TypeCheck(obj, &PyNativeQubitType)) {
+        q = &((PyNativeQubit *)obj)->q;
+    }
+    else {
+        PyErr_SetString(PyExc_TypeError,"Expected an OQubit Qubit or NativeQubit.");
+        return NULL;
+    }
+    int result = measure_qubit(q);
+    if (result < 0) {
+        PyErr_SetString(PyExc_RuntimeError,"Native qubit measurement failed.");
+        return NULL;
+    }
+    return PyLong_FromLong(result);
+}
 static PyObject *oq_create(PyObject *self, PyObject *args) {
     PyQubit *result = PyObject_New(PyQubit,&PyQubitType);
     if (result == NULL)
@@ -341,6 +364,27 @@ static PyObject *py_statevector_create(PyObject *self,PyObject *args){
     result->sv = sv;
     return (PyObject *)result;
 }
+static PyObject *py_apply_algorithm(PyObject *self, PyObject *args) {
+    int algo;
+    if (!PyArg_ParseTuple(args, "i", &algo))
+        return NULL;
+    if (algo < ALGORITHM_BELL_STATE ||algo > ALGORITHM_DEUTSCH_JOZSA) {
+        PyErr_SetString(PyExc_ValueError, "Invalid algorithm type.");
+        return NULL;
+    }
+    StateVector *sv = apply_algorithm((ALGORITHM_TYPE)algo);
+    if (!sv) {
+        PyErr_SetString(PyExc_RuntimeError, "Algorithm execution failed.");
+        return NULL;
+    }
+    PyStateVector *result = PyObject_New(PyStateVector,&PyStateVectorType);
+    if (!result) {
+        statevector_free(sv);
+        return NULL;
+    }
+    result->sv = sv;
+    return (PyObject *)result;
+}
 static PyObject *py_statevector_print(PyStateVector *self,PyObject *Py_UNUSED(ignored)){
     statevector_print(self->sv);
     Py_RETURN_NONE;
@@ -351,7 +395,62 @@ static PyObject *py_statevector_num_qubits(PyStateVector *self,void *closure){
 static PyObject *py_statevector_dimension(PyStateVector *self,void *closure){
     return PyLong_FromSize_t(self->sv->dimension);
 }
-static PyMethodDef statevector_methods[] = {{"print",(PyCFunction)py_statevector_print,METH_NOARGS,"Print the statevector."},{NULL, NULL, 0, NULL}};
+static PyObject *py_statevector_measure(PyStateVector *self,PyObject *args){
+    Py_ssize_t qubit;
+    if (!PyArg_ParseTuple(args, "n", &qubit))
+        return NULL;
+    if (self->sv == NULL) {
+        PyErr_SetString(PyExc_RuntimeError,"Invalid StateVector.");
+        return NULL;
+    }
+    if (qubit < 0 || (size_t)qubit >= self->sv->num_qubits) {
+        PyErr_SetString(PyExc_IndexError,"Qubit index is outside the StateVector.");
+        return NULL;
+    }
+    int result = measure_statevector(self->sv,(size_t)qubit);
+    if (result < 0) {
+        PyErr_SetString(PyExc_RuntimeError,"StateVector measurement failed.");
+        return NULL;
+    }
+    return PyLong_FromLong(result);
+}
+static PyObject *py_statevector_measure_all(PyStateVector *self,PyObject *Py_UNUSED(ignored)){
+    if (self->sv == NULL) {
+        PyErr_SetString(PyExc_RuntimeError,"Invalid StateVector.");
+        return NULL;
+    }
+    size_t count = self->sv->num_qubits;
+    if (count > (size_t)PY_SSIZE_T_MAX ||
+        count > SIZE_MAX / sizeof(int)) {
+        PyErr_SetString(PyExc_OverflowError,"Too many qubits to measure.");
+        return NULL;
+    }
+    int *results = PyMem_Malloc(count * sizeof(int));
+    if (results == NULL && count != 0)
+        return PyErr_NoMemory();
+    if (!measure_all(self->sv, results, count)) {
+        PyMem_Free(results);
+        PyErr_SetString(PyExc_RuntimeError,"Native StateVector measurement failed.");
+        return NULL;
+    }
+    PyObject *list = PyList_New((Py_ssize_t)count);
+    if (list == NULL) {
+        PyMem_Free(results);
+        return NULL;
+    }
+    for (size_t i = 0; i < count; i++) {
+        PyObject *value = PyLong_FromLong(results[i]);
+        if (value == NULL) {
+            PyMem_Free(results);
+            Py_DECREF(list);
+            return NULL;
+        }
+        PyList_SET_ITEM(list, (Py_ssize_t)i, value);
+    }
+    PyMem_Free(results);
+    return list;
+}
+static PyMethodDef statevector_methods[] = {{"print",(PyCFunction)py_statevector_print,METH_NOARGS,"Print the statevector."},{"measure",(PyCFunction)py_statevector_measure,METH_VARARGS,"Measure a selected qubit."},{"measure_all",(PyCFunction)py_statevector_measure_all,METH_NOARGS,"Measure all qubits."},{NULL, NULL, 0, NULL}};
 static PyGetSetDef statevector_getset[] = {{"num_qubits",(getter)py_statevector_num_qubits,NULL,"Number of qubits.",NULL},{"dimension",(getter)py_statevector_dimension,NULL,"Statevector dimension.",NULL},{NULL, NULL, NULL, NULL, NULL}};
 static PyMethodDef statevector_module_methods[] = {{"create",py_statevector_create,METH_VARARGS,"Create a StateVector from Qubit objects."},{NULL, NULL, 0, NULL}};
 static PyObject *oq_get_alpha(PyQubit *self, void *closure) {
@@ -375,8 +474,9 @@ static PyObject *oq_version(PyObject *self, PyObject *args){
 }
 static PyMethodDef oq_qubit_instance_methods[] = {{"normalize",(PyCFunction)oq_qubit_normalize,METH_NOARGS,"Normalize the qubit."},{"is_normalized",(PyCFunction)oq_qubit_is_normalized,METH_NOARGS,"Check whether the qubit is normalized."},{NULL, NULL, 0, NULL}};
 static PyGetSetDef oq_qubit_getset[] = {{"alpha", (getter)oq_get_alpha, NULL, "Qubit alpha amplitude", NULL},{"beta", (getter)oq_get_beta, NULL, "Qubit beta amplitude", NULL},{NULL, NULL, NULL, NULL, NULL}};
-static PyMethodDef oq_methods[] = {{"version",oq_version,METH_NOARGS,"Return the OQubit version."},{"create", oq_create, METH_VARARGS, "Create a Python Qubit."},{NULL, NULL, 0, NULL}};
+static PyMethodDef oq_methods[] = {{"version",oq_version,METH_NOARGS,"Return the OQubit version."},{"create", oq_create, METH_VARARGS, "Create a Python Qubit."},{"measure",py_measure_qubit,METH_VARARGS,"Measure a single qubit."},{NULL, NULL, 0, NULL}};
 static PyMethodDef oq_qubit_methods[] = {{"zero", py_zero, METH_NOARGS, "Return zero state."},{"one", py_one, METH_NOARGS, "Return one state."},{"plus", py_plus, METH_NOARGS, "Return plus state."},{"minus", py_minus, METH_NOARGS, "Return minus state."},{"plus_i", py_plus_i, METH_NOARGS, "Return plus i state."},{"minus_i", py_minus_i, METH_NOARGS, "Return minus i state."},{NULL, NULL, 0, NULL}};
+static PyMethodDef algorithms_methods[] = {{"apply",py_apply_algorithm,METH_VARARGS,"Execute a quantum algorithm."},{NULL, NULL, 0, NULL}};
 static struct PyModuleDef oq_qubit_module = {
     PyModuleDef_HEAD_INIT,
     "oqubit.qubit",
@@ -412,6 +512,13 @@ static struct PyModuleDef statevector_module = {
     -1,
     statevector_module_methods
 };
+static struct PyModuleDef algorithms_module = {
+    PyModuleDef_HEAD_INIT,
+    "oqubit.algorithms",
+    "OQubit quantum algorithms",
+    -1,
+    algorithms_methods
+};
 static void gate_dealloc(PyGate *self) {
     Py_TYPE(self)->tp_free((PyObject *)self);
 }
@@ -424,6 +531,7 @@ static void statevector_dealloc(PyStateVector *self) {
 }
 
 PyMODINIT_FUNC PyInit_oqubit(void) {
+    srand((unsigned int)time(NULL));
     if (!gates_init()){
         PyErr_SetString(PyExc_RuntimeError,"Failed to initialize OQubit gates.");
         return NULL;
@@ -522,6 +630,31 @@ if (PyDict_SetItemString(PyImport_GetModuleDict(),"oqubit.statevector",sv_module
 }
 if (PyModule_AddObject(m, "statevector", sv_module) < 0) {
     Py_DECREF(sv_module);
+    Py_DECREF(m);
+    return NULL;
+}
+if (PyModule_AddObject(m, "statevector", sv_module) < 0) {
+    Py_DECREF(sv_module);
+    Py_DECREF(m);
+    return NULL;
+}
+PyObject *am = PyModule_Create(&algorithms_module);
+if (am == NULL) {
+    Py_DECREF(m);
+    return NULL;
+}
+if (PyDict_SetItemString(PyImport_GetModuleDict(),"oqubit.algorithms",am) < 0) {
+    Py_DECREF(am);
+    Py_DECREF(m);
+    return NULL;
+}
+if (PyModule_AddIntConstant(am, "BELL_STATE",ALGORITHM_BELL_STATE) < 0 ||PyModule_AddIntConstant(am, "DEUTSCH",ALGORITHM_DEUTSCH) < 0 ||PyModule_AddIntConstant(am, "BERNSTEIN_VAZIRANI",ALGORITHM_BERNSTEIN_VAZIRANI) < 0 ||PyModule_AddIntConstant(am, "DEUTSCH_JOZSA",ALGORITHM_DEUTSCH_JOZSA) < 0) {
+    Py_DECREF(am);
+    Py_DECREF(m);
+    return NULL;
+}
+if (PyModule_AddObject(m, "algorithms", am) < 0) {
+    Py_DECREF(am);
     Py_DECREF(m);
     return NULL;
 }
