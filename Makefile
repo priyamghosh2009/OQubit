@@ -17,6 +17,12 @@ example/gates:
 example/probability:
 	$(CC) $(CFLAGS) $(SRC) examples/C/05_probability.c -o 5.o $(LDLIBS)
 	./5.o
+example/measure:
+	$(CC) $(CFLAGS) $(SRC) examples/C/06_measurements.c -o 6.o $(LDLIBS)
+	./6.o
+example/algorithms:
+	$(CC) $(CFLAGS) $(SRC) examples/C/06_algorithm.c -o 7.o $(LDLIBS)
+	./7.o
 python:
 	python -m pip install -e .
 
