@@ -59,4 +59,11 @@ keywords = [
             "src/algorithm.c",
         ]
         include-dirs = ["include"]
-    
+[tool.cibuildwheel]
+container-engine = "podman"
+[tool.cibuildwheel.macos]
+archs = ["x86_64", "arm64"]
+[tool.cibuildwheel.linux]
+archs = ["x86_64", "aarch64"]
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
