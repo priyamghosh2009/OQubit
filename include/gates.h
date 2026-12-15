@@ -1,5 +1,8 @@
 #ifndef OQUBIT_GATES_H
 #define OQUBIT_GATES_H
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include<stdlib.h>
 #include<stdbool.h>
 #include<complex.h>
@@ -40,4 +43,7 @@ bool gates_init(void);
 void gates_free(void);
 Qubit *apply_single_gate(Gate *gate, Qubit *qubit);
 StateVector *apply_multi_gates(Gate *gate,StateVector *sv,QubitIndices controls,QubitIndices targets);
+#ifdef __cplusplus
+}
+#endif
 #endif

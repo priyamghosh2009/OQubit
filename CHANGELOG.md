@@ -3,6 +3,13 @@
 All notable changes to OQubit are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and OQubit follows [Semantic Versioning](https://semver.org/).
+## [0.3.0] - 2026-12-15
+
+### Added
+- Added Native C code for measurements of Qubits and StateVectors.
+- Added Python wrapper functions implemented using the Python C API.
+- Added Support for MacOS 
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

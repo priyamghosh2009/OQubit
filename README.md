@@ -2,7 +2,7 @@
 
 <p align="center">   <strong>Open-Source Quantum Computing Simulation Library</strong>   <br>   A native quantum computing library written in C, with Python integration. </p>
 
-<p align="center">   <a href="https://github.com/priyamghosh2009/OQubit">     <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">   </a>   <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">     <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">   </a>   <img src="https://img.shields.io/badge/Version-0.2.0-blue.svg" alt="Version">   <img src="https://img.shields.io/badge/Language-C-blue.svg?logo=c" alt="C">   <img src="https://img.shields.io/badge/Python-C%20API-yellow.svg?logo=python" alt="Python">   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey.svg" alt="Platforms"> </p>
+<p align="center">   <a href="https://github.com/priyamghosh2009/OQubit">     <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">   </a>   <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">     <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">   </a>   <img src="https://img.shields.io/badge/Version-0.3.0-blue.svg" alt="Version">   <img src="https://img.shields.io/badge/Language-C-blue.svg?logo=c" alt="C">   <img src="https://img.shields.io/badge/Python-C%20API-yellow.svg?logo=python" alt="Python">   <img src="https://img.shields.io/badge/Platform-MacOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg" alt="Platforms"> </p>
 
 ---
 
@@ -26,7 +26,8 @@ OQubit aims to make quantum computing simulation more accessible to developers, 
 - **Probability Calculations:** Computational basis probability calculations.
 - **Complex Matrices:** Complex-valued matrix representation and mathematical operations.
 - **Memory Management:** Native memory allocation and resource management.
-- **Cross-Platform:** Support for Linux and Windows.
+- **Quantum Algorithms** Algorithms such as Bell State, Deutsch, Deutsch-Jozsa, Bernstein-Vazirani are supported
+- **Cross-Platform:** Support for Linux, Windows and Mac.
 
 ## Installation
 
@@ -72,7 +73,7 @@ OQubit includes examples and educational resources to help developers understand
 | :--------------- | :---------------------- |
 | Linux            | Supported               |
 | Windows          | Supported               |
-| macOS            | Not currently supported |
+| MacOS            | Supported               |
 
 ## Building from Source
 

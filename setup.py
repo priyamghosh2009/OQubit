@@ -13,10 +13,11 @@ extension = Extension(
         "bindings/Python/module.c",
         "src/gates.c",
         "src/matrix.c",
-        "src/measure.c",
         "src/probabilities.c",
         "src/qubit.c",
         "src/statevector.c",
+        "src/measure.c",
+        "src/algorithm.c"
     ],
     include_dirs=["include"],
 )
