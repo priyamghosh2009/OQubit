@@ -103,7 +103,7 @@ fail:
     statevector_free(sv);
     return NULL;
 }
-StateVector *apply_algorithm(ALGORITHM_TYPE algo, ...){
+StateVector *apply_algorithm(ALGORITHM_TYPE algo){
     if (!gates_init()){
         fprintf(stderr, "OQubit: Gate initialization failed.\n");
         return NULL;

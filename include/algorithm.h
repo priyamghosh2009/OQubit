@@ -11,7 +11,7 @@ typedef enum {
     ALGORITHM_BERNSTEIN_VAZIRANI,
     ALGORITHM_DEUTSCH_JOZSA,
 } ALGORITHM_TYPE; 
-StateVector *apply_algorithm(ALGORITHM_TYPE algo, ...);
+StateVector *apply_algorithm(ALGORITHM_TYPE algo);
 #ifdef __cplusplus
 }
 #endif
