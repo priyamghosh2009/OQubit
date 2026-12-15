@@ -5,4 +5,6 @@
 #include<gates.h>
 #include<statevector.h>
 #include<probabilities.h>
+#include<algorithm.h>
+#include<measure.h>
 #endif
