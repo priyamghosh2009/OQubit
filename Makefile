@@ -1,7 +1,7 @@
 CC=gcc
-SRC = $(wildcard src/C/*.c)
+SRC = $(wildcard src/*.c)
 LDLIBS = -lm
-CFLAGS = -I include
+CFLAGS = -I include -Wall -Wextra
 example/qubit:
 	$(CC) $(CFLAGS) $(SRC) examples/C/01_qubit.c -o 1.o $(LDLIBS)
 	./1.o
