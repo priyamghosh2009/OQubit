@@ -470,7 +470,7 @@ static PyObject *oq_qubit_is_normalized(PyQubit *self, PyObject *args) {
     Py_RETURN_FALSE;
 }
 static PyObject *oq_version(PyObject *self, PyObject *args){
-    return PyUnicode_FromString("0.3.0");
+    return PyUnicode_FromString("0.4.0");
 }
 static PyMethodDef oq_qubit_instance_methods[] = {{"normalize",(PyCFunction)oq_qubit_normalize,METH_NOARGS,"Normalize the qubit."},{"is_normalized",(PyCFunction)oq_qubit_is_normalized,METH_NOARGS,"Check whether the qubit is normalized."},{NULL, NULL, 0, NULL}};
 static PyGetSetDef oq_qubit_getset[] = {{"alpha", (getter)oq_get_alpha, NULL, "Qubit alpha amplitude", NULL},{"beta", (getter)oq_get_beta, NULL, "Qubit beta amplitude", NULL},{NULL, NULL, NULL, NULL, NULL}};
