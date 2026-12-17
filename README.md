@@ -1,8 +1,24 @@
 # OQubit
 
-<p align="center">   <strong>Open-Source Quantum Computing Simulation Library</strong>   <br>   A native quantum computing library written in C, with Python integration. </p>
+<p align="center">
+  <strong>Open-Source Quantum Computing Simulation Library</strong>
+  <br>
+  A native quantum computing simulation library written in C, with multi-language API bindings.
+</p>
 
-<p align="center">   <a href="https://github.com/priyamghosh2009/OQubit">     <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">   </a>   <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">     <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">   </a>   <img src="https://img.shields.io/badge/Version-0.3.0-blue.svg" alt="Version">   <img src="https://img.shields.io/badge/Language-C-blue.svg?logo=c" alt="C">   <img src="https://img.shields.io/badge/Python-C%20API-yellow.svg?logo=python" alt="Python">   <img src="https://img.shields.io/badge/Platform-MacOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg" alt="Platforms"> </p>
+<p align="center">
+  <a href="https://github.com/priyamghosh2009/OQubit">
+    <img src="https://img.shields.io/badge/GitHub-OQubit-black?logo=github" alt="GitHub Repository">
+  </a>
+  <a href="https://github.com/priyamghosh2009/OQubit/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
+  </a>
+  <img src="https://img.shields.io/badge/Version-0.4.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Core-C-blue.svg?logo=c" alt="C">
+  <img src="https://img.shields.io/badge/C++-Bindings-blue.svg?logo=cplusplus" alt="C++">
+  <img src="https://img.shields.io/badge/Python-C%20API-yellow.svg?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg" alt="Platforms">
+</p>
 
 ---
 
@@ -10,33 +26,52 @@
 
 **OQubit** is an open-source quantum computing simulation library written primarily in C, designed for representing quantum states and performing fundamental quantum computing operations.
 
-OQubit provides a native C implementation alongside Python integration through the Python C API, enabling developers to incorporate quantum simulation capabilities into both native applications and Python projects.
+OQubit provides a native C implementation alongside language bindings for C++, Python, and an expanding multi-language ecosystem.
 
-The project focuses on lightweight quantum simulation, complex-valued mathematical computation, native memory management, and an extensible foundation for quantum computing development.
+The project uses a native computational foundation to provide quantum simulation capabilities to applications written in different programming languages.
 
-OQubit aims to make quantum computing simulation more accessible to developers, students, and researchers while maintaining a native computational foundation.
+OQubit focuses on:
+
+- Lightweight quantum simulation.
+- Complex-valued mathematical computation.
+- Native memory management.
+- Quantum state representation and manipulation.
+- Extensible language bindings.
+- Cross-platform development.
 
 ## Features
 
-- **Native C Library:** Quantum computing simulation functionality implemented in C.
+- **Native C Library:** Quantum simulation functionality implemented in C.
+- **C++ API:** C++ wrappers built on top of the native C API.
 - **Python Integration:** Native Python extension using the Python C API.
 - **Qubit Representation:** Complex probability amplitude-based quantum state representation.
 - **State Vector Simulation:** Representation and manipulation of multi-qubit quantum systems.
 - **Quantum Gates:** Mathematical representation and application of quantum gate operations.
 - **Probability Calculations:** Computational basis probability calculations.
 - **Complex Matrices:** Complex-valued matrix representation and mathematical operations.
+- **Quantum Algorithms:** Implementations of algorithms including Bell State, Deutsch, Deutsch-Jozsa, and Bernstein-Vazirani.
 - **Memory Management:** Native memory allocation and resource management.
-- **Quantum Algorithms** Algorithms such as Bell State, Deutsch, Deutsch-Jozsa, Bernstein-Vazirani are supported
-- **Cross-Platform:** Support for Linux, Windows and Mac.
+- **Cross-Platform:** Designed for Linux, Windows, and macOS.
+
+## Language Support
+
+| Language | Integration | Status |
+|---|---|---|
+| C | Native implementation | Available |
+| C++ | C++ API wrappers | Available |
+| Python | Python C API | Available |
 
 ## Installation
 
 ### Requirements
 
-- C11-compatible compiler.
+- Clang compiler.
+- C99-compatible C compiler support.
+- C++17-compatible compiler.
 - Python 3.
 - Python development headers.
 - GNU Make.
+- LLVM tools.
 - `pip` and `setuptools`.
 
 ### Clone the Repository
@@ -46,13 +81,19 @@ git clone https://github.com/priyamghosh2009/OQubit.git
 cd OQubit
 ```
 
+### Build the C++ API
+
+```bash
+make CXX_build
+```
+
 ### Build the Python Extension
 
 ```bash
 make python
 ```
 
-### Install OQubit
+### Install OQubit for Python
 
 ```bash
 python -m pip install -e .
@@ -62,28 +103,29 @@ python -m pip install -e .
 
 OQubit includes examples and educational resources to help developers understand and use the library.
 
-- **C Examples:** Explore native C implementations and usage examples in [C examples](examples/C/).
-- **Python Notebooks:** Explore Python-based demonstrations and interactive quantum computing experiments in [Python Notebooks](<examples/Python Notebook>).
-- **API Reference:** Refer to the public C header files and Python interface for available functionality.
-
+- **C Examples:** Explore native C implementations in [examples/C](examples/C/).
+- **C++ Examples:** Explore C++ API usage in [examples/C++](examples/C++/).
+- **Python Notebooks:** Explore Python demonstrations in [examples/Python Notebook](<examples/Python Notebook>).
+- **API Reference:** Refer to the public C headers and language-specific interfaces.
 
 ## Supported Platforms
 
-| Operating System | Support                 |
-| :--------------- | :---------------------- |
-| Linux            | Supported               |
-| Windows          | Supported               |
-| MacOS            | Supported               |
+| Operating System | Support |
+|---|---|
+| Linux | Supported |
+| Windows | Supported |
+| macOS | Supported |
 
 ## Building from Source
 
 OQubit includes Makefile targets for common development operations.
 
-| Command       | Description                      |
-| :------------ | :------------------------------- |
-| `make python` | Build the Python extension       |
-| `make build`  | Build distribution packages      |
-| `make clean`  | Remove generated build artifacts |
+| Command | Description |
+|---|---|
+| `make python` | Build the Python extension |
+| `make CXX_build` | Build the C++ API and examples |
+| `make build` | Build distribution packages |
+| `make clean` | Remove generated build artifacts |
 
 ## Contributing
 
@@ -95,6 +137,7 @@ You can contribute through:
 - Suggesting new features.
 - Improving documentation.
 - Submitting code improvements.
+- Developing additional language bindings.
 - Testing compatibility across supported platforms.
 
 For significant changes, please open an issue before submitting a pull request.
@@ -115,7 +158,7 @@ See [LICENSE](LICENSE) for the complete license terms.
 ---
 
 <p align="center">
-&#x20; <strong>OQubit</strong>
-&#x20; <br>
-&#x20; Open Source Quantum Computing Simulation.
+  <strong>OQubit</strong>
+  <br>
+  Open-Source Quantum Computing Simulation.
 </p>

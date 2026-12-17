@@ -12,11 +12,13 @@ repository-code: "https://github.com/priyamghosh2009/OQubit"
 url: "https://pypi.org/project/oqubit"
 
 abstract: >
-  OQubit is an open-source quantum computing library implemented in C,
-  with native Python bindings using the CPython C API. It provides a
-  modular framework for quantum computing and simulation through its
-  native C API and Python interface.
-
+  OQubit is an open-source quantum computing simulation library
+  implemented primarily in C, with native Python bindings using
+  the CPython C API and C++ API wrappers built on top of its
+  native C API. It provides a modular framework for quantum
+  state representation, quantum gate operations, probability
+  calculations, and quantum algorithm simulation through its
+  native and language-specific interfaces.
 keywords:
   - OQubit
   - quantum computing
@@ -34,4 +36,4 @@ keywords:
 
 license: "MIT"
 
-version: "0.3.0"
+version: "0.4.0"

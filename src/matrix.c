@@ -23,7 +23,7 @@ Matrix *matrix_create(size_t rows, size_t cols) {
     m->cols = cols;
     return m;
 }
-bool matrix_set(Matrix *m, size_t rows, size_t cols, double complex value) {
+bool matrix_set(Matrix *m, size_t rows, size_t cols, oq_complex value) {
     if (!m || !m->d || rows >= m->rows || cols >= m->cols) {
         fprintf(stderr, "ERROR: Matrix index out of bounds\n");
         return false;
@@ -31,7 +31,7 @@ bool matrix_set(Matrix *m, size_t rows, size_t cols, double complex value) {
     m->d[rows * m->cols + cols] = value;
     return true;
 }
-double complex matrix_get(Matrix *m, size_t rows, size_t cols) {
+oq_complex matrix_get(Matrix *m, size_t rows, size_t cols) {
     if (!m || !m->d || rows >= m->rows || cols >= m->cols) {
         fprintf(stderr, "ERROR: Matrix index out of bounds\n");
         return 0.0 + 0.0 * I;
