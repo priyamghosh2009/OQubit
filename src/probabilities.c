@@ -16,14 +16,18 @@ double prob_q1(Qubit *q){
     }else 
     return creal(q->beta * conj(q->beta));
 }
-double prob_sv(const char *basis_state, StateVector *sv){
-    if (!basis_state || !sv || !sv->state) return -1.0;
-    if (strlen(basis_state) != sv->num_qubits) return -1.0;
+double prob_sv(const char *basis_state, StateVector *sv) {
+
     size_t index = 0;
-    for (size_t i = 0; i < sv->num_qubits; i++){
-        if (basis_state[i] != '0' && basis_state[i] != '1') return -1.0;
+
+    for (size_t i = 0; i < sv->num_qubits; i++) {
+        if (basis_state[i] != '0' && basis_state[i] != '1')
+            return -1.0;
+
         index = (index << 1) | (size_t)(basis_state[i] - '0');
     }
+
     double complex amplitude = matrix_get(sv->state, index, 0);
+
     return creal(amplitude * conj(amplitude));
 }

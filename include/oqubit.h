@@ -7,4 +7,5 @@
 #include<probabilities.h>
 #include<algorithm.h>
 #include<measure.h>
+void oqubit_version();
 #endif
