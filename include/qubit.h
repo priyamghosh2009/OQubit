@@ -6,12 +6,13 @@
 #include<math.h>
 #include<stdbool.h>
 #include<matrix.h>
+#include<oq_complex.h>
 #ifdef __cplusplus
 extern "C"{
 #endif
 typedef struct {
-    double complex alpha;
-    double complex beta;
+    oq_complex alpha;
+    oq_complex beta;
 } Qubit;
 Qubit *zero(void);
 Qubit *one(void);
