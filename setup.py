@@ -1,13 +1,11 @@
-import os
 import sys
 from setuptools import setup, Extension
 from setuptools.command.build_ext import build_ext
 class OQubitBuildExt(build_ext):
-    def build_extensions(self):
+    def initialize_options(self):
+        super().initialize_options()
         if sys.platform == "win32":
-            os.environ["CC"] = "clang"
-            os.environ["CXX"] = "clang++"
-        super().build_extensions()
+            self.compiler = "unix"
 extension = Extension(
     name="oqubit",
     sources=[
