@@ -3,6 +3,17 @@
 All notable changes to OQubit are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and OQubit follows [Semantic Versioning](https://semver.org/).
+## [0.4.0] - 2026-12-17
+
+### Added
+- Added C++ API wrappers built on top of the native C API.
+- Introduced C++ functions for accessing OQubit's native quantum simulation capabilities.
+- Added version() as a function
+
+### Changed
+- Standardized the compilation toolchain on the Clang compiler.
+- Replaced GCC/MSVC-specific compilation workflows with Clang-based builds.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

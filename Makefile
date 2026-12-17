@@ -1,7 +1,35 @@
-CC=gcc
+CC=clang
 SRC = $(wildcard src/*.c)
 LDLIBS = -lm
 CFLAGS = -I include -Wall -Wextra
+CXX=clang++
+CXXFLAGS= -std=c++17 -Wall -Wextra -Wpedantic
+LLVM_COMP=llvm-ar rcs build/liboqubit.a build/c/*.o
+CXX_build:
+	@mkdir -p build/c build/cpp build/examples
+	@for f in src/*.c; do \
+		name=$$(basename "$${f%.c}"); \
+		clang -std=c99 -I include -c "$$f" -o "build/c/$$name.o" || exit 1; \
+	done
+
+	$(LLVM_COMP)
+
+	@for f in bindings/C++/src/*.cpp; do \
+		name=$$(basename "$${f%.cpp}"); \
+		$(CXX) $(CXXFLAGS) -I include -I bindings/C++/include \
+			-c "$$f" -o "build/cpp/$$name.o" || exit 1; \
+	done
+
+	@for f in examples/C++/*.cpp; do \
+		name=$$(basename "$${f%.cpp}"); \
+		$(CXX) $(CXXFLAGS) -I include -I bindings/C++/include \
+			"$$f" build/cpp/*.o build/liboqubit.a \
+			$(LDLIBS) -o "build/examples/$$name" || exit 1; \
+	done
+
+example/version:
+	$(CC) $(CFLAGS) $(SRC) examples/C/00_version.c -o version.o $(LDLIBS)
+	./version.o
 example/qubit:
 	$(CC) $(CFLAGS) $(SRC) examples/C/01_qubit.c -o 1.o $(LDLIBS)
 	./1.o
