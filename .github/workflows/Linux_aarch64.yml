@@ -1,8 +1,6 @@
 name: Linux ARM64 Wheels
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
