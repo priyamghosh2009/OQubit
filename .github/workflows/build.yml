@@ -1,4 +1,6 @@
+
 name: OQubit CI/CD
+
 on:
   push:
     branches: [main]
@@ -7,29 +9,36 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
 
 jobs:
   build:
     name: Build ${{ matrix.name }}
-
     runs-on: ${{ matrix.runner }}
 
     strategy:
       fail-fast: false
-
       matrix:
         include:
           - name: Windows-x86_64
             runner: windows-2025
             arch: x64
-            target: x86_64-pc-windows-msvc
+            msystem: CLANG64
+            clang_package: mingw-w64-clang-x86_64-clang
+            lld_package: mingw-w64-clang-x86_64-lld
+            llvm_package: mingw-w64-clang-x86_64-llvm
+            expected_target: x86_64-w64-windows-gnu
 
           - name: Windows-ARM64
             runner: windows-11-arm
             arch: arm64
-            target: aarch64-pc-windows-msvc
+            msystem: CLANGARM64
+            clang_package: mingw-w64-clang-aarch64-clang
+            lld_package: mingw-w64-clang-aarch64-lld
+            llvm_package: mingw-w64-clang-aarch64-llvm
+            expected_target: aarch64-w64-windows-gnu
 
           - name: Ubuntu-x86_64
             runner: ubuntu-24.04
@@ -53,7 +62,6 @@ jobs:
       CFLAGS: -std=c99
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -63,71 +71,136 @@ jobs:
           python-version: "3.11"
           architecture: ${{ matrix.arch }}
 
-      - name: Install LLVM
+      # Windows GNU toolchain
+      - name: Setup MSYS2 Clang
         if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          choco install llvm --yes --no-progress
-          Add-Content $env:GITHUB_PATH "$env:ProgramFiles\LLVM\bin"
-
-      - name: Setup Windows SDK and linker
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: msys2/setup-msys2@v2
         with:
-          arch: ${{ matrix.arch }}
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: >-
+            ${{ matrix.clang_package }}
+            ${{ matrix.lld_package }}
+            ${{ matrix.llvm_package }}
 
-      - name: Configure Windows Clang
+      - name: Configure Windows GNU compiler
         if: runner.os == 'Windows'
-        shell: bash
+        shell: msys2 {0}
         run: |
-          echo "CC=clang --target=${{ matrix.target }}" >> "$GITHUB_ENV"
-          echo "CXX=clang++ --target=${{ matrix.target }}" >> "$GITHUB_ENV"
-          echo "LDSHARED=clang --target=${{ matrix.target }} -shared" >> "$GITHUB_ENV"
+          echo "CC=clang" >> "$GITHUB_ENV"
+          echo "CXX=clang++" >> "$GITHUB_ENV"
+          echo "LDSHARED=clang -shared" >> "$GITHUB_ENV"
+          echo "AR=llvm-ar" >> "$GITHUB_ENV"
+          echo "ARFLAGS=rcs" >> "$GITHUB_ENV"
+          echo "RANLIB=llvm-ranlib" >> "$GITHUB_ENV"
 
-      - name: Install Clang
+      # Linux toolchain
+      - name: Install Linux Clang
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y clang llvm
 
+      # Apple toolchain
       - name: Verify Apple Clang
         if: runner.os == 'macOS'
         run: |
           clang --version
           xcode-select -p
 
-      - name: Verify compiler and architecture
-        shell: bash
+      # Verify compiler
+      - name: Verify Windows GNU target
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
           clang --version
-          python --version
-          python -c "import platform; print(platform.machine())"
           clang -dumpmachine
+          llvm-ar --version
+          python --version
 
-      - name: Install dependencies
+          TARGET="$(clang -dumpmachine)"
+          if [ "$TARGET" != "${{ matrix.expected_target }}" ]; then
+            echo "Unexpected compiler target: $TARGET"
+            exit 1
+          fi
+
+      - name: Verify Linux compiler
+        if: runner.os == 'Linux'
+        run: |
+          clang --version
+          clang -dumpmachine
+          python --version
+
+      - name: Verify macOS compiler
+        if: runner.os == 'macOS'
+        run: |
+          clang --version
+          clang -dumpmachine
+          python --version
+
+      # Dependencies
+      - name: Install Windows dependencies
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
           python -m pip install --upgrade pip
           python -m pip install setuptools wheel build twine
 
+      - name: Install Unix dependencies
+        if: runner.os != 'Windows'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install setuptools wheel build twine
 
-      - name: Build Python wheel
+      # Build
+      - name: Build Windows wheel
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
           python -m build --wheel
 
+      - name: Build Unix wheel
+        if: runner.os != 'Windows'
+        run: |
+          python -m build --wheel
 
-      - name: Install built wheel
-        shell: bash
+      # Install
+      - name: Install Windows wheel
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
           python -m pip install --no-deps dist/*.whl
 
-      - name: Test OQubit import
+      - name: Install Unix wheel
+        if: runner.os != 'Windows'
         run: |
-          python -c "import oqubit; print(oqubit.__file__)"
+          python -m pip install --no-deps dist/*.whl
 
-      - name: Validate wheel
+      # Import test
+      - name: Test Windows import
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          python -c "import oqubit; print(oqubit.__file__); print(oqubit.version())"
+
+      - name: Test Unix import
+        if: runner.os != 'Windows'
+        run: |
+          python -c "import oqubit; print(oqubit.__file__); print(oqubit.version())"
+
+      # Validate
+      - name: Validate Windows wheel
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
         run: |
           python -m twine check dist/*.whl
 
+      - name: Validate Unix wheel
+        if: runner.os != 'Windows'
+        run: |
+          python -m twine check dist/*.whl
+
+      # Artifacts
       - name: Upload wheel
         uses: actions/upload-artifact@v4
         with:
@@ -141,7 +214,6 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -185,8 +257,10 @@ jobs:
     environment:
       name: pypi
       url: https://pypi.org/project/oqubit/
+
     permissions:
       id-token: write
+
     steps:
       - name: Setup Python
         uses: actions/setup-python@v5
